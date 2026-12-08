@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1024, initial-scale=1.0" />
-  <title>DREAM FOCUS PROJECTORS — Billing, Service & Reports</title>
-
+  <title>DREAM FOCUS PROJECTORS - Billing & Reports</title>
+  
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- React 18 & ReactDOM -->
@@ -18,27 +18,27 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
-    @page {
-      size: A4 portrait;
-      margin: 0mm;
+    @page { 
+      size: A4 portrait; 
+      margin: 0mm; 
     }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; padding: 0 !important; margin: 0 !important; }
-      #printable-invoice, #audit-modal-printable {
-        box-shadow: none !important;
-        border: none !important;
-        width: 100% !important;
+      #printable-invoice, #audit-modal-printable { 
+        box-shadow: none !important; 
+        border: none !important; 
+        width: 100% !important; 
         max-width: 100% !important;
-        margin: 0 !important;
+        margin: 0 !important; 
         padding: 5mm !important;
-        display: block !important;
+        display: block !important; 
         page-break-inside: avoid !important;
         page-break-after: avoid !important;
       }
     }
     .desktop-canvas {
-      min-width: 880px;
+      min-width: 840px;
     }
   </style>
 </head>
@@ -49,25 +49,7 @@
 <script type="text/babel">
 const { useState, useEffect, useMemo, useRef } = React;
 
-const SHOP_INFO = {
-  name: "DREAM FOCUS PROJECTORS",
-  tagline: "Sales • Chip-Level Service • Spare Parts & Accessories",
-  address: "No. 1/A Rengarajan street, Boss veedhi, Sellur, Madurai - 625002",
-  shortAddress: "Sellur, Madurai - 625002",
-  phone: "+91 85085 50847",
-  phoneRaw: "8508550847",
-  proprietor: "M. KANAGAVEL"
-};
-
-const QUICK_PRESETS = [
-  { label: "Epson EB-X41 Unit", desc: "Epson EB-X41 3LCD Projector (3600 Lumens)", category: "Sales Unit", rate: 14500, serialTag: "SN: EPS-XXXX" },
-  { label: "5000L Auditorium Unit", desc: "High-Brightness 5000 Lumens Presentation Projector", category: "Sales Unit", rate: 24000, serialTag: "SN: PRJ-XXXX" },
-  { label: "Chip-Level Board Repair", desc: "Mainboard / Ballast / DMD Chip-Level Repair & Diagnostic", category: "Service", rate: 2200, serialTag: "Lamp Hrs: 0000h" },
-  { label: "Optical & Prism Service", desc: "Optical Prism Alignment, Color Wheel & Thermal Deep Clean", category: "Service", rate: 1500, serialTag: "Service Job" },
-  { label: "Replacement Lamp", desc: "Projector Replacement Lamp Module + Reset Calibration", category: "Spare Part", rate: 4800, serialTag: "Lamp Reset: Done" },
-  { label: "HDMI + Remote Kit", desc: "Universal Projector Remote + High-Speed HDMI Cable", category: "Accessory", rate: 650, serialTag: "Acc Kit" }
-];
-
+// --- Helper for Time Format (e.g. 09:37 AM) ---
 const getFormattedTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
 
 // --- Vector Logo ---
@@ -92,15 +74,15 @@ const RubberStamp = ({ isPaid }) => (
       <circle cx="80" cy="80" r="76" stroke="#1e3a8a" strokeWidth="3.5" fill="none" opacity="0.9" />
       <circle cx="80" cy="80" r="68" stroke="#1e3a8a" strokeWidth="1.2" strokeDasharray="3,2" fill="none" opacity="0.8" />
       <circle cx="80" cy="80" r="48" stroke="#1e3a8a" strokeWidth="1.2" fill="none" opacity="0.75" />
-
+      
       <text x="80" y="27" fill="#1e3a8a" fontSize="10" fontWeight="900" textAnchor="middle" letterSpacing="0.8">★ DREAM FOCUS ★</text>
       <text x="80" y="40" fill="#1e3a8a" fontSize="8" fontWeight="800" textAnchor="middle" letterSpacing="0.5">PROJECTORS</text>
-
+      
       <rect x="18" y="68" width="124" height="24" fill="#ffffff" stroke="#1e3a8a" strokeWidth="1.8" rx="2" opacity="0.95" />
       <text x="80" y="84" fill={isPaid ? '#047857' : '#b91c1c'} fontSize="10" fontWeight="900" textAnchor="middle" letterSpacing="0.8">
         {isPaid ? 'PAID IN FULL' : 'ADVANCE RECVD'}
       </text>
-
+      
       <text x="80" y="128" fill="#1e3a8a" fontSize="8.5" fontWeight="800" textAnchor="middle" letterSpacing="0.5">SELLUR, MADURAI</text>
       <text x="80" y="141" fill="#1e3a8a" fontSize="8" fontWeight="900" textAnchor="middle" letterSpacing="1">PIN: 625002</text>
     </svg>
@@ -112,11 +94,11 @@ const DigitalSignature = () => (
   <div className="text-right flex flex-col items-end" style={{ minWidth: '140px' }}>
     <span className="text-[9px] text-slate-500 font-semibold mb-0.5">Authorized Signatory</span>
     <div style={{ width: '135px', height: '38px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 180 60"
-        width="135"
-        height="38"
+      <svg 
+        xmlns="http://www.w3.org/2000/svg" 
+        viewBox="0 0 180 60" 
+        width="135" 
+        height="38" 
         style={{ display: 'block', overflow: 'visible' }}
       >
         <path d="M 22,42 L 30,22 L 34,35 L 40,23 L 42,40 C 44,46 54,47 62,39" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -129,28 +111,25 @@ const DigitalSignature = () => (
       </svg>
     </div>
     <div className="text-[10px] font-bold text-slate-900 border-t border-slate-900 pt-0.5 w-36 text-center">
-      {SHOP_INFO.proprietor} (Proprietor)
+      M. KANAGAVEL (Proprietor)
     </div>
   </div>
 );
 
+// Starter Seed Records (with Date and Time)
 const DEFAULT_RECORDS = [
   {
-    invNo: "DFP/2026/1012", date: "2026-06-12", time: "10:15 AM",
-    custName: "Senthil Nathan", custPhone: "9842100001",
-    custAddr: "14, Kamarajar Salai, KK Nagar, Madurai - 625020", custGstin: "",
+    invNo: "DFP/2026/1012", date: "2026-06-12", time: "10:15 AM", custName: "Senthil Nathan", custPhone: "9842100001", custAddr: "KK Nagar, Madurai",
     paymentStatus: "Full Paid", paymentMode: "GPay / PhonePe UPI",
-    items: [{ id: 1, desc: "Epson EB-X41 Pre-Owned Projector", serialTag: "SN: EPS-88412", category: "Sales Unit", qty: 1, rate: 14000 }],
+    items: [{ id: 1, desc: "Epson EB-X41 Pre-Owned Projector", category: "Sales Unit", qty: 1, rate: 14000 }],
     grossTotal: 14000, discount: 500, exchange: 0, taxableAmount: 13500, gstRate: 18, cgst: 1215, sgst: 1215, totalTax: 2430, netPayable: 15930, paid: 15930, pending: 0
   },
   {
-    invNo: "DFP/2026/1045", date: "2026-07-20", time: "03:40 PM",
-    custName: "Velmurugan Arts Academy", custPhone: "9842100002",
-    custAddr: "No. 28, Main Bazaar Street, Sellur, Madurai - 625002", custGstin: "",
+    invNo: "DFP/2026/1045", date: "2026-07-20", time: "03:40 PM", custName: "Velmurugan Arts Academy", custPhone: "9842100002", custAddr: "Sellur, Madurai",
     paymentStatus: "Advance Paid", paymentMode: "Bank Transfer / NEFT",
     items: [
-      { id: 1, desc: "Sony 5000 Lumens Auditorium Projector", serialTag: "SN: SNY-50219", category: "Sales Unit", qty: 1, rate: 24000 },
-      { id: 2, desc: "Optical Prism Alignment & Deep Clean", serialTag: "Lamp Hrs: 1120h", category: "Service", qty: 1, rate: 1800 }
+      { id: 1, desc: "Sony 5000 Lumens Auditorium Projector", category: "Sales Unit", qty: 1, rate: 24000 },
+      { id: 2, desc: "Optical Prism Alignment & Deep Clean", category: "Service", qty: 1, rate: 1800 }
     ],
     grossTotal: 25800, discount: 800, exchange: 2000, taxableAmount: 23000, gstRate: 18, cgst: 2070, sgst: 2070, totalTax: 4140, netPayable: 27140, paid: 15000, pending: 12140
   }
@@ -184,10 +163,7 @@ function App() {
   const [auditPreviewInvoice, setAuditPreviewInvoice] = useState(null);
   const [saveToast, setSaveToast] = useState(null);
   const [isEditingLoadedBill, setIsEditingLoadedBill] = useState(false);
-  const [searchLedger, setSearchLedger] = useState('');
-  const [statusFilter, setStatusFilter] = useState('ALL');
   const invoiceRef = useRef(null);
-  const restoreFileRef = useRef(null);
 
   // Security PIN State
   const [adminPin, setAdminPin] = useState(() => localStorage.getItem('DFP_SECURITY_PIN') || '8508');
@@ -197,11 +173,6 @@ function App() {
   const [showChangePinModal, setShowChangePinModal] = useState(false);
   const [newPinInput, setNewPinInput] = useState('');
 
-  // Quick Balance Settlement Modal State
-  const [settleTargetInv, setSettleTargetInv] = useState(null);
-  const [settleAmount, setSettleAmount] = useState('');
-  const [settleMode, setSettleMode] = useState('GPay / PhonePe UPI');
-
   // Chart References
   const barChartRef = useRef(null);
   const pieChartRef = useRef(null);
@@ -210,7 +181,7 @@ function App() {
   const pieChartInst = useRef(null);
   const modeChartInst = useRef(null);
 
-  // Form State with Date, Exact Time & Full Address
+  // Form State with Date & Exact Time
   const [billMeta, setBillMeta] = useState({
     invNo: `DFP/2026/${Math.floor(1000 + Math.random() * 9000)}`,
     date: new Date().toISOString().slice(0, 10),
@@ -224,8 +195,8 @@ function App() {
   });
 
   const [items, setItems] = useState([
-    { id: 1, desc: 'Epson EB-X41 Pre-Owned 3LCD Projector (3600 Lumens)', serialTag: 'SN: EPS-XXXX', category: 'Sales Unit', qty: 1, rate: 14500 },
-    { id: 2, desc: 'Original Remote Control + High Quality HDMI Cable Kit', serialTag: 'Acc Kit', category: 'Accessory', qty: 1, rate: 0 }
+    { id: 1, desc: 'Epson EB-X41 Pre-Owned 3LCD Projector (3600 Lumens)', category: 'Sales Unit', qty: 1, rate: 14500 },
+    { id: 2, desc: 'Original Remote Control + High Quality HDMI Cable Kit', category: 'Accessory', qty: 1, rate: 0 }
   ]);
 
   const [pricing, setPricing] = useState({
@@ -235,6 +206,7 @@ function App() {
     advance: 5000
   });
 
+  // LocalStorage Database
   const [history, setHistory] = useState(() => {
     const saved = localStorage.getItem('DFP_TIME_ACCURATE_BILLS_V5');
     return saved ? JSON.parse(saved) : DEFAULT_RECORDS;
@@ -246,39 +218,6 @@ function App() {
   useEffect(() => {
     localStorage.setItem('DFP_TIME_ACCURATE_BILLS_V5', JSON.stringify(history));
   }, [history]);
-
-  // Unique Customer Directory built from saved bills (enables instant autofill)
-  const customerDirectory = useMemo(() => {
-    const map = new Map();
-    history.forEach(h => {
-      const key = (h.custName || '').trim().toLowerCase();
-      if (key && !map.has(key)) {
-        map.set(key, {
-          name: h.custName.trim(),
-          phone: h.custPhone || '',
-          addr: h.custAddr || '',
-          gstin: h.custGstin || ''
-        });
-      }
-    });
-    return Array.from(map.values());
-  }, [history]);
-
-  const handleCustomerNameChange = (val) => {
-    setBillMeta(prev => {
-      const match = customerDirectory.find(c => c.name.toLowerCase() === val.trim().toLowerCase());
-      if (match && (!prev.custAddr || prev.custName.trim().toLowerCase() !== val.trim().toLowerCase())) {
-        return {
-          ...prev,
-          custName: val,
-          custPhone: prev.custPhone || match.phone,
-          custAddr: prev.custAddr || match.addr,
-          custGstin: prev.custGstin || match.gstin
-        };
-      }
-      return { ...prev, custName: val };
-    });
-  };
 
   const handleLoginSubmit = (e) => {
     e.preventDefault();
@@ -306,7 +245,7 @@ function App() {
   // Live Calculations
   const grossTotal = useMemo(() => items.reduce((sum, item) => sum + (Number(item.qty) || 0) * (Number(item.rate) || 0), 0), [items]);
   const taxableAmount = useMemo(() => Math.max(0, grossTotal - (Number(pricing.discount) || 0) - (Number(pricing.exchange) || 0)), [grossTotal, pricing.discount, pricing.exchange]);
-
+  
   const gstBreakdown = useMemo(() => {
     const rate = Number(pricing.gstRate) || 0;
     const totalTax = (taxableAmount * rate) / 100;
@@ -324,6 +263,7 @@ function App() {
     return Math.max(0, gstBreakdown.netPayable - paidVal);
   }, [gstBreakdown.netPayable, pricing.advance]);
 
+  // Payment Status Handlers
   const handleStatusChange = (status) => {
     setBillMeta(prev => ({ ...prev, paymentStatus: status }));
     if (status === 'Full Paid') {
@@ -364,21 +304,16 @@ function App() {
     }
   };
 
-  const addItem = () => setItems([...items, { id: Date.now(), desc: '', serialTag: '', category: 'Sales Unit', qty: 1, rate: 0 }]);
-  const applyPreset = (preset) => {
-    setItems(prev => {
-      const cleaned = prev.filter(i => i.desc.trim() !== '' || (Number(i.rate) || 0) > 0);
-      return [...cleaned, { id: Date.now() + Math.random(), desc: preset.desc, serialTag: preset.serialTag, category: preset.category, qty: 1, rate: preset.rate }];
-    });
-  };
+  const addItem = () => setItems([...items, { id: Date.now(), desc: '', category: 'Sales Unit', qty: 1, rate: 0 }]);
   const removeItem = (id) => setItems(items.filter(i => i.id !== id));
   const updateItem = (id, field, val) => setItems(items.map(i => i.id === id ? { ...i, [field]: val } : i));
 
+  // Save Order Record (Existing or New)
   const saveCurrentOrder = (forceNew = false) => {
     const finalInvNo = forceNew
       ? `DFP/2026/${Math.floor(1000 + Math.random() * 9000)}`
       : billMeta.invNo;
-
+    
     const finalTime = forceNew || !billMeta.time ? getFormattedTime() : billMeta.time;
 
     const record = {
@@ -422,39 +357,6 @@ function App() {
     return record;
   };
 
-  // Settle / Collect Balance Due directly from Reports
-  const openSettleModal = (inv) => {
-    setSettleTargetInv(inv);
-    setSettleAmount(String(Number(inv.pending) || 0));
-    setSettleMode(inv.paymentMode || 'GPay / PhonePe UPI');
-  };
-
-  const confirmBalanceCollection = () => {
-    if (!settleTargetInv) return;
-    const addAmt = Math.max(0, Number(settleAmount) || 0);
-    setHistory(prev => prev.map(h => {
-      if (h.invNo !== settleTargetInv.invNo) return h;
-      const newPaid = Math.min(h.netPayable, (Number(h.paid) || 0) + addAmt);
-      const newPending = Math.max(0, h.netPayable - newPaid);
-      return {
-        ...h,
-        paid: newPaid,
-        pending: newPending,
-        paymentMode: settleMode,
-        paymentStatus: newPending === 0 ? 'Full Paid' : 'Advance Paid'
-      };
-    }));
-    setSaveToast({
-      isNew: false,
-      invNo: settleTargetInv.invNo,
-      time: getFormattedTime(),
-      custName: settleTargetInv.custName || 'Walk-in Customer',
-      amount: addAmt
-    });
-    setTimeout(() => setSaveToast(null), 3500);
-    setSettleTargetInv(null);
-  };
-
   const handleRequestDelete = (invNo) => {
     setDeleteTargetInv(invNo);
     setInputPin('');
@@ -485,10 +387,9 @@ function App() {
   };
 
   const buildWhatsAppText = (record) => {
-    return `*${SHOP_INFO.name} - TAX INVOICE*\n` +
+    return `*DREAM FOCUS PROJECTORS - TAX INVOICE*\n` +
       `*Invoice No:* ${record.invNo}\n` +
       `*Customer:* ${record.custName || 'Valued Customer'}\n` +
-      (record.custAddr ? `*Address:* ${record.custAddr}\n` : '') +
       `*Date:* ${record.date} | *Time:* ${record.time || ''}\n` +
       `--------------------------\n` +
       `*Gross Total:* ₹${record.grossTotal.toLocaleString('en-IN')}\n` +
@@ -502,9 +403,9 @@ function App() {
       `*Pending Due:* ₹${record.pending.toLocaleString('en-IN')}\n` +
       `--------------------------\n` +
       `*Testing Warranty:* 3 Days\n` +
-      `Shop Contact: ${SHOP_INFO.phone}\n` +
-      `${SHOP_INFO.address}\n\n` +
-      `_Thank you for choosing ${SHOP_INFO.name}!_`;
+      `Shop Contact: +91 85085 50847\n` +
+      `No. 1/A Rengarajan street, Boss veedhi, Sellur, Madurai - 625002\n\n` +
+      `_Thank you for choosing DREAM FOCUS PROJECTORS! Attached is your bill._`;
   };
 
   const launchWhatsAppDirect = (phone, text) => {
@@ -529,6 +430,7 @@ function App() {
     launchWhatsAppDirect(record.custPhone, text);
   };
 
+  // Strictly 1-Page PDF Generator
   const sharePDFDirectly = async () => {
     const record = saveCurrentOrder(false);
     const invoiceElem = document.getElementById('printable-invoice');
@@ -585,6 +487,7 @@ function App() {
 
     try {
       const waText = buildWhatsAppText(inv);
+
       if (isWhatsApp) {
         launchWhatsAppDirect(inv.custPhone, waText);
       } else {
@@ -604,66 +507,20 @@ function App() {
       custName: '', custPhone: '', custAddr: '', custGstin: '',
       paymentStatus: 'Advance Paid', paymentMode: 'GPay / PhonePe UPI'
     });
-    setItems([{ id: Date.now(), desc: '', serialTag: '', category: 'Sales Unit', qty: 1, rate: 0 }]);
+    setItems([{ id: Date.now(), desc: '', category: 'Sales Unit', qty: 1, rate: 0 }]);
     setPricing({ discount: 0, exchange: 0, gstRate: 18, advance: 0 });
     setIsEditingLoadedBill(false);
   };
 
-  // JSON Backup & Restore
-  const handleBackupJSON = () => {
-    const payload = JSON.stringify({ exportedAt: new Date().toISOString(), records: history }, null, 2);
-    const blob = new Blob([payload], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `DFP_Ledger_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleRestoreJSON = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      try {
-        const parsed = JSON.parse(ev.target.result);
-        const imported = Array.isArray(parsed) ? parsed : parsed.records;
-        if (!Array.isArray(imported)) throw new Error("Invalid format");
-        setHistory(prev => {
-          const merged = new Map(prev.map(r => [r.invNo, r]));
-          imported.forEach(r => { if (r && r.invNo) merged.set(r.invNo, r); });
-          return Array.from(merged.values());
-        });
-        alert(`Restored/merged ${imported.length} invoice records.`);
-      } catch {
-        alert("Could not read backup file. Please choose a valid JSON backup.");
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  };
-
   const filteredHistory = useMemo(() => {
-    const q = searchLedger.trim().toLowerCase();
     return history.filter(h => {
-      if (h.date) {
-        const [y, m] = h.date.split('-');
-        if (analyticsYear !== 'ALL' && y !== analyticsYear) return false;
-        if (analyticsMonth !== 'ALL' && m !== analyticsMonth) return false;
-      }
-      if (statusFilter === 'DUE' && (Number(h.pending) || 0) <= 0) return false;
-      if (statusFilter === 'PAID' && (Number(h.pending) || 0) > 0) return false;
-      if (!q) return true;
-      return (
-        (h.invNo || '').toLowerCase().includes(q) ||
-        (h.custName || '').toLowerCase().includes(q) ||
-        (h.custPhone || '').toLowerCase().includes(q) ||
-        (h.custAddr || '').toLowerCase().includes(q) ||
-        (h.items || []).some(it => (it.desc || '').toLowerCase().includes(q) || (it.serialTag || '').toLowerCase().includes(q))
-      );
+      if (!h.date) return true;
+      const [y, m] = h.date.split('-');
+      const matchYear = analyticsYear === 'ALL' || y === analyticsYear;
+      const matchMonth = analyticsMonth === 'ALL' || m === analyticsMonth;
+      return matchYear && matchMonth;
     });
-  }, [history, analyticsYear, analyticsMonth, statusFilter, searchLedger]);
+  }, [history, analyticsYear, analyticsMonth]);
 
   const kpis = useMemo(() => {
     return filteredHistory.reduce((acc, curr) => {
@@ -679,7 +536,7 @@ function App() {
   const monthlyMatrix = useMemo(() => {
     const monthCodes = ["01","02","03","04","05","06","07","08","09","10","11","12"];
     const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
+    
     return monthCodes.map((m, i) => {
       const records = history.filter(h => {
         if (!h.date) return false;
@@ -712,6 +569,7 @@ function App() {
     return filteredHistory.filter(h => (Number(h.pending) || 0) > 0);
   }, [filteredHistory]);
 
+  // Chart.js Graphs
   useEffect(() => {
     if (tab !== 'reports' || !isAuthenticated) return;
 
@@ -790,9 +648,9 @@ function App() {
   }, [tab, monthlyMatrix, kpis, paymentModesMap, filteredHistory, isAuthenticated]);
 
   const exportToCSV = () => {
-    let csv = "Invoice No,Date,Time,Customer Name,Phone,Address,Mode,Taxable Val,GST Rate,Total GST,Net Payable,Paid,Pending Due,Status\n";
+    let csv = "Invoice No,Date,Time,Customer Name,Phone,Mode,Taxable Val,GST Rate,Total GST,Net Payable,Paid,Pending Due,Status\n";
     filteredHistory.forEach(h => {
-      csv += `"${h.invNo}","${h.date}","${h.time || ''}","${h.custName}","${h.custPhone}","${(h.custAddr || '').replace(/"/g, '""')}","${h.paymentMode}",${h.taxableAmount || 0},${h.gstRate || 0},${h.totalTax || 0},${h.netPayable || 0},${h.paid || 0},${h.pending || 0},"${h.paymentStatus}"\n`;
+      csv += `"${h.invNo}","${h.date}","${h.time || ''}","${h.custName}","${h.custPhone}","${h.paymentMode}",${h.taxableAmount || 0},${h.gstRate || 0},${h.totalTax || 0},${h.netPayable || 0},${h.paid || 0},${h.pending || 0},"${h.paymentStatus}"\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
@@ -802,6 +660,7 @@ function App() {
     a.click();
   };
 
+  // LOGIN GATE
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 bg-slate-900">
@@ -809,12 +668,12 @@ function App() {
           <div className="text-center space-y-2">
             <div className="flex justify-center">
               <div className="p-3 bg-sky-50 rounded-2xl border border-sky-100 shadow-inner">
-                <ProjectorLogo/>
+                <ProjectorLogo />
               </div>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{SHOP_INFO.name}</h2>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">DREAM FOCUS PROJECTORS</h2>
             <p className="text-xs text-sky-600 font-bold uppercase tracking-wider">Authorized Staff Portal</p>
-            <p className="text-[11px] text-slate-400">{SHOP_INFO.address}</p>
+            <p className="text-[11px] text-slate-400">Madurai Branch • Sellur, Madurai - 625002</p>
           </div>
 
           <form onSubmit={handleLoginSubmit} className="space-y-4">
@@ -885,19 +744,20 @@ function App() {
     );
   }
 
+  // PERMANENT DESKTOP VIEW
   return (
     <div className="desktop-canvas max-w-5xl mx-auto px-4 pt-3">
-
-      {/* Toast Notification */}
+      
+      {/* Visual Save Confirmation Toast Alert */}
       {saveToast && (
-        <div className="fixed top-4 right-4 z-50 bg-emerald-600 text-white font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-emerald-500">
+        <div className="fixed top-4 right-4 z-50 bg-emerald-600 text-white font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-emerald-500 animate-bounce">
           <span className="text-xl">✅</span>
           <div>
             <div className="text-xs uppercase tracking-wider">
-              {saveToast.isNew ? 'New Bill Created & Saved!' : 'Ledger Updated Successfully!'}
+              {saveToast.isNew ? 'New Bill Created & Saved!' : 'Bill Updated Successfully!'}
             </div>
             <div className="text-sm font-black">
-              {saveToast.invNo} • {saveToast.custName} (₹{Number(saveToast.amount || 0).toLocaleString('en-IN')})
+              {saveToast.invNo} • {saveToast.custName} (₹{saveToast.amount.toLocaleString('en-IN')})
             </div>
             <div className="text-[10px] text-emerald-200">Time: {saveToast.time}</div>
           </div>
@@ -905,54 +765,57 @@ function App() {
         </div>
       )}
 
-      {/* Top Header Bar */}
+      {/* Top Header Navigation */}
       <div className="no-print space-y-2 mb-3">
         <div className="flex justify-between items-center bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm">
           <div className="flex items-center gap-2.5">
-            <ProjectorLogo/>
+            <ProjectorLogo />
             <div>
-              <div className="font-extrabold text-sm text-slate-800 leading-tight">{SHOP_INFO.name}</div>
+              <div className="font-extrabold text-sm text-slate-800 leading-tight">DREAM FOCUS</div>
               <div className="text-[10px] text-slate-500 font-semibold">
-                User: <strong className="text-sky-700">{loginUser || 'Nitheesh'}</strong> | Saved Bills: <strong className="text-emerald-700 font-bold">{history.length}</strong> | Known Clients: <strong className="text-slate-700">{customerDirectory.length}</strong>
+                User: <strong className="text-sky-700">{loginUser || 'Nitheesh'}</strong> | Total Bills in Ledger: <strong className="text-emerald-700 font-bold">{history.length}</strong>
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             {isEditingLoadedBill && (
-              <span className="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md border border-amber-300">
+              <span className="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md border border-amber-300 animate-pulse">
                 ✏️ Editing: {billMeta.invNo}
               </span>
             )}
             <button
               onClick={() => saveCurrentOrder(false)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1.5"
+              title="Save current invoice">
               💾 Save Bill
             </button>
             <button
               onClick={() => saveCurrentOrder(true)}
-              className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1.5">
+              className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1.5"
+              title="Save as a separate new invoice with fresh invoice number">
               ➕ Save as New Bill
             </button>
             <button
               onClick={handleLogout}
-              className="bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 font-bold text-xs px-3 py-1.5 rounded-lg border border-slate-200 transition flex items-center gap-1">
+              className="bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 font-bold text-xs px-3 py-1.5 rounded-lg border border-slate-200 transition flex items-center gap-1"
+              title="Logout from System">
               🚪 Logout
             </button>
           </div>
         </div>
 
-        {/* Navigation Tabs */}
+        {/* Section Tabs */}
         <div className="flex gap-2">
-          <button
+          <button 
             onClick={() => setTab('create')}
             className={`flex-1 py-2.5 font-bold rounded-lg text-xs sm:text-sm transition shadow-sm ${tab === 'create' ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'}`}>
-            📝 Create Bill & Service Job
+            📝 Create Bill
           </button>
-          <button
+          <button 
             onClick={() => setTab('reports')}
             className={`flex-1 py-2.5 font-bold rounded-lg text-xs sm:text-sm transition shadow-sm ${tab === 'reports' ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'}`}>
-            📊 Reports, Dues & Audit Ledger ({history.length} Bills)
+            📊 Reports & Analytics ({history.length} Bills)
           </button>
         </div>
       </div>
@@ -960,19 +823,19 @@ function App() {
       {tab === 'create' ? (
         <div>
           {/* STRICT SINGLE-PAGE DESKTOP INVOICE */}
-          <div
-            ref={invoiceRef}
+          <div 
+            ref={invoiceRef} 
             id="printable-invoice"
             className="bg-white rounded-xl shadow-md border border-slate-200 p-5">
-
+            
             {/* Invoice Header */}
             <div className="bg-gradient-to-r from-slate-900 to-sky-700 text-white p-3.5 rounded-lg flex justify-between items-center mb-3">
               <div className="flex items-center gap-3">
-                <ProjectorLogo/>
+                <ProjectorLogo />
                 <div>
-                  <h1 className="text-lg sm:text-xl font-black tracking-tight leading-none">{SHOP_INFO.name}</h1>
-                  <p className="text-sky-300 text-[9.5px] font-semibold tracking-wider uppercase mt-0.5">{SHOP_INFO.tagline}</p>
-                  <p className="text-slate-300 text-[9.5px]">{SHOP_INFO.address} • Phone: {SHOP_INFO.phone}</p>
+                  <h1 className="text-lg sm:text-xl font-black tracking-tight leading-none">DREAM FOCUS PROJECTORS</h1>
+                  <p className="text-sky-300 text-[9.5px] font-semibold tracking-wider uppercase mt-0.5">Sales • Chip-Level Service • Accessories</p>
+                  <p className="text-slate-300 text-[9.5px]">Sellur, Madurai - 625002 • Phone: +91 85085 50847</p>
                 </div>
               </div>
               <div className="text-right">
@@ -983,101 +846,53 @@ function App() {
               </div>
             </div>
 
-            {/* Meta Grid: Customer Address Fixed to Wrap Cleanly Without Right-Side Clipping */}
-            <div className="grid grid-cols-12 gap-3 bg-slate-50 border border-slate-200 rounded p-2.5 mb-2.5 text-[11px]">
-              <div className="col-span-7 min-w-0 pr-2 border-r border-slate-200">
-                <h3 className="font-bold text-sky-700 uppercase tracking-wider border-b border-slate-200 pb-0.5 mb-1.5 text-[10px]">
-                  Billed To (Customer Details & Full Address)
-                </h3>
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-20 flex-shrink-0 text-slate-500 font-semibold">Name:</span>
-                    <input
-                      list="dfp-customer-list"
-                      className="font-bold flex-1 min-w-0 bg-white/70 focus:bg-white border-b border-slate-300 px-1.5 py-0.5 rounded-t outline-none text-[11px]"
-                      placeholder="Type or pick saved customer..."
-                      value={billMeta.custName}
-                      onChange={e => handleCustomerNameChange(e.target.value)}
-                    />
-                    <datalist id="dfp-customer-list">
-                      {customerDirectory.map(c => <option key={c.name} value={c.name} />)}
-                    </datalist>
+            {/* Meta Grid with Date & Time */}
+            <div className="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded p-2.5 mb-2.5 text-[11px]">
+              <div>
+                <h3 className="font-bold text-sky-700 uppercase tracking-wider border-b border-slate-200 pb-0.5 mb-1 text-[10px]">Billed To (Customer Details)</h3>
+                <div className="space-y-1">
+                  <div className="flex items-center"><span className="w-20 text-slate-500 font-semibold">Name:</span>
+                    <input className="font-bold flex-1 bg-transparent border-b border-slate-200 outline-none text-[11px]" placeholder="Customer Name" value={billMeta.custName} onChange={e => setBillMeta({...billMeta, custName: e.target.value})} />
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="w-20 flex-shrink-0 text-slate-500 font-semibold">Phone:</span>
-                    <input
-                      className="flex-1 min-w-0 bg-white/70 focus:bg-white border-b border-slate-300 px-1.5 py-0.5 rounded-t outline-none text-[11px]"
-                      placeholder="10-digit WhatsApp / Mobile"
-                      value={billMeta.custPhone}
-                      onChange={e => setBillMeta({...billMeta, custPhone: e.target.value})}
-                    />
+                  <div className="flex items-center"><span className="w-20 text-slate-500 font-semibold">Phone:</span>
+                    <input className="flex-1 bg-transparent border-b border-slate-200 outline-none text-[11px]" placeholder="10-digit number" value={billMeta.custPhone} onChange={e => setBillMeta({...billMeta, custPhone: e.target.value})} />
                   </div>
-
-                  <div className="flex items-start gap-2">
-                    <span className="w-20 flex-shrink-0 text-slate-500 font-semibold pt-0.5">Address:</span>
-                    <textarea
-                      rows="2"
-                      className="flex-1 min-w-0 w-full bg-white/70 focus:bg-white border border-slate-200 focus:border-sky-400 rounded px-1.5 py-1 outline-none text-[11px] leading-snug resize-y whitespace-normal break-words overflow-visible"
-                      placeholder="Door no, street, landmark, area, city & PIN code..."
-                      value={billMeta.custAddr}
-                      onChange={e => setBillMeta({...billMeta, custAddr: e.target.value})}
-                    />
+                  <div className="flex items-center"><span className="w-20 text-slate-500 font-semibold">Address:</span>
+                    <input className="flex-1 bg-transparent border-b border-slate-200 outline-none text-[11px]" placeholder="Address" value={billMeta.custAddr} onChange={e => setBillMeta({...billMeta, custAddr: e.target.value})} />
                   </div>
                 </div>
               </div>
 
-              <div className="col-span-5 min-w-0 pl-1">
-                <h3 className="font-bold text-sky-700 uppercase tracking-wider border-b border-slate-200 pb-0.5 mb-1.5 text-[10px]">
-                  Invoice Meta
-                </h3>
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-20 flex-shrink-0 text-slate-500 font-semibold">Invoice No:</span>
-                    <input
-                      className="font-bold flex-1 min-w-0 bg-transparent border-b border-slate-200 outline-none text-[11px]"
-                      value={billMeta.invNo}
-                      onChange={e => setBillMeta({...billMeta, invNo: e.target.value})}
-                    />
+              <div>
+                <h3 className="font-bold text-sky-700 uppercase tracking-wider border-b border-slate-200 pb-0.5 mb-1 text-[10px]">Invoice Meta</h3>
+                <div className="space-y-1">
+                  <div className="flex items-center"><span className="w-24 text-slate-500 font-semibold">Invoice No:</span>
+                    <input className="font-bold flex-1 bg-transparent border-b border-slate-200 outline-none text-[11px]" value={billMeta.invNo} onChange={e => setBillMeta({...billMeta, invNo: e.target.value})} />
                   </div>
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="w-20 flex-shrink-0 text-slate-500 font-semibold">Date & Time:</span>
-                    <input
-                      type="date"
-                      className="w-28 bg-transparent border-b border-slate-200 outline-none text-[11px]"
-                      value={billMeta.date}
-                      onChange={e => setBillMeta({...billMeta, date: e.target.value})}
-                    />
-                    <input
-                      type="text"
-                      className="w-20 bg-transparent border-b border-slate-200 outline-none text-[11px] font-bold text-sky-800"
-                      value={billMeta.time || ''}
-                      onChange={e => setBillMeta({...billMeta, time: e.target.value})}
-                      title="Time of Bill"
-                    />
+                  {/* Date & Time Row */}
+                  <div className="flex items-center">
+                    <span className="w-24 text-slate-500 font-semibold">Date & Time:</span>
+                    <input type="date" className="w-28 bg-transparent border-b border-slate-200 outline-none text-[11px]" value={billMeta.date} onChange={e => setBillMeta({...billMeta, date: e.target.value})} />
+                    <input type="text" className="w-20 ml-1 bg-transparent border-b border-slate-200 outline-none text-[11px] font-bold text-sky-800" value={billMeta.time || ''} onChange={e => setBillMeta({...billMeta, time: e.target.value})} title="Time of Bill" />
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-20 flex-shrink-0 text-slate-500 font-semibold">Proprietor:</span>
-                    <span className="font-semibold text-slate-800 text-[11px]">{SHOP_INFO.proprietor}</span>
+                  <div className="flex items-center"><span className="w-24 text-slate-500 font-semibold">Proprietor:</span>
+                    <span className="font-semibold text-slate-800 text-[11px]">M. KANAGAVEL</span>
                   </div>
-                  <div className="flex items-center gap-1.5 pt-0.5">
-                    <span className="w-20 flex-shrink-0 text-slate-500 font-semibold">Mode:</span>
-                    <strong className="text-slate-900 bg-sky-100 px-1.5 py-0.5 rounded border border-sky-200 text-[10.5px] truncate">
-                      {billMeta.paymentMode}
-                    </strong>
+                  <div className="flex items-center pt-0.5">
+                    <span className="w-24 text-slate-500 font-semibold">Payment Mode:</span>
+                    <strong className="text-slate-900 bg-sky-100 px-1 py-0.2 rounded border border-sky-200 text-[10.5px]">{billMeta.paymentMode}</strong>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Items Table with Serial / Lamp Hour Tag */}
-            <div className="overflow-x-auto mb-2">
+            {/* Items Table */}
+            <div className="overflow-x-auto mb-2.5">
               <table className="w-full text-left border border-slate-200 text-[11px]">
                 <thead>
                   <tr className="bg-slate-900 text-white uppercase text-[10px]">
                     <th className="p-1.5 text-center w-8">#</th>
-                    <th className="p-1.5">Item / Service Description</th>
-                    <th className="p-1.5 w-32">Serial / Lamp Hrs</th>
+                    <th className="p-1.5">Item Description</th>
                     <th className="p-1.5 w-24 text-center">Category</th>
                     <th className="p-1.5 text-center w-14">Qty</th>
                     <th className="p-1.5 text-right w-20">Rate (₹)</th>
@@ -1090,47 +905,20 @@ function App() {
                     <tr key={item.id} className="hover:bg-slate-50">
                       <td className="p-1.5 text-center font-bold text-slate-500">{index + 1}</td>
                       <td className="p-1.5">
-                        <input
-                          className="w-full bg-transparent outline-none font-medium text-slate-800 text-[11px]"
-                          placeholder="Projector model, chip repair, lamp or accessory"
-                          value={item.desc}
-                          onChange={e => updateItem(item.id, 'desc', e.target.value)}
-                        />
-                      </td>
-                      <td className="p-1.5">
-                        <input
-                          className="w-full bg-slate-50/80 border border-slate-200 rounded px-1.5 py-0.5 outline-none text-[10px] text-slate-700"
-                          placeholder="SN / Lamp hrs"
-                          value={item.serialTag || ''}
-                          onChange={e => updateItem(item.id, 'serialTag', e.target.value)}
-                        />
+                        <input className="w-full bg-transparent outline-none font-medium text-slate-800 text-[11px]" placeholder="Item / Model" value={item.desc} onChange={e => updateItem(item.id, 'desc', e.target.value)} />
                       </td>
                       <td className="p-1.5 text-center">
-                        <select
-                          className="bg-transparent border border-slate-200 rounded px-1 text-[10px] outline-none"
-                          value={item.category}
-                          onChange={e => updateItem(item.id, 'category', e.target.value)}>
+                        <select className="bg-transparent border border-slate-200 rounded px-1 text-[10px] outline-none" value={item.category} onChange={e => updateItem(item.id, 'category', e.target.value)}>
                           <option value="Sales Unit">Sales Unit</option>
                           <option value="Service">Service</option>
-                          <option value="Spare Part">Spare Part</option>
                           <option value="Accessory">Accessory</option>
                         </select>
                       </td>
                       <td className="p-1.5 text-center">
-                        <input
-                          type="number"
-                          className="w-full text-center bg-transparent outline-none font-semibold text-[11px]"
-                          value={item.qty}
-                          onChange={e => updateItem(item.id, 'qty', e.target.value)}
-                        />
+                        <input type="number" className="w-full text-center bg-transparent outline-none font-semibold text-[11px]" value={item.qty} onChange={e => updateItem(item.id, 'qty', e.target.value)} />
                       </td>
                       <td className="p-1.5 text-right">
-                        <input
-                          type="number"
-                          className="w-full text-right bg-transparent outline-none font-semibold text-[11px]"
-                          value={item.rate}
-                          onChange={e => updateItem(item.id, 'rate', e.target.value)}
-                        />
+                        <input type="number" className="w-full text-right bg-transparent outline-none font-semibold text-[11px]" value={item.rate} onChange={e => updateItem(item.id, 'rate', e.target.value)} />
                       </td>
                       <td className="p-1.5 text-right font-bold text-slate-900">
                         ₹{((Number(item.qty) || 0) * (Number(item.rate) || 0)).toLocaleString('en-IN')}
@@ -1144,40 +932,22 @@ function App() {
               </table>
             </div>
 
-            {/* Quick Projector / Service Presets Bar */}
-            <div className="no-print flex flex-wrap items-center gap-1.5 mb-2.5">
-              <button
-                onClick={addItem}
-                className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-2.5 py-1 rounded text-xs transition">
-                + Custom Line
-              </button>
-              <span className="text-[10px] font-bold text-slate-400 uppercase ml-1">Quick Add:</span>
-              {QUICK_PRESETS.map(p => (
-                <button
-                  key={p.label}
-                  type="button"
-                  onClick={() => applyPreset(p)}
-                  className="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold px-2 py-0.5 rounded text-[10px] transition">
-                  + {p.label} (₹{p.rate.toLocaleString('en-IN')})
-                </button>
-              ))}
-            </div>
+            <button onClick={addItem} className="no-print bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-2.5 py-1 rounded text-xs transition mb-2.5">
+              + Add Item / Service
+            </button>
 
             {/* Calculations & Warranty */}
             <div className="grid grid-cols-2 gap-4 items-start mb-2.5">
               <div className="bg-sky-50 border-l-4 border-sky-600 p-2.5 rounded-r text-[10.5px] text-slate-700 space-y-1">
-                <h4 className="font-bold text-sky-900 uppercase tracking-wide text-[10px]">🛡️ 3-Day Testing Warranty & Service Terms</h4>
+                <h4 className="font-bold text-sky-900 uppercase tracking-wide text-[10px]">🛡️ 3-Day Testing Warranty</h4>
                 <p>• 3-day testing warranty covers optical clarity and lamp performance.</p>
                 <p>• Free diagnostic checkup for future servicing and replacement lamps.</p>
                 <p className="text-slate-500">• Power ballast surge burn & liquid ingress are excluded.</p>
-
+                
                 <div className="pt-1.5 border-t border-sky-200 space-y-1.5 no-print">
                   <div className="flex items-center justify-between">
                     <label className="font-bold text-slate-700 text-[10px]">GST Slab:</label>
-                    <select
-                      className="bg-white border rounded p-0.5 text-[10.5px] font-bold text-sky-900"
-                      value={pricing.gstRate}
-                      onChange={e => setPricing({...pricing, gstRate: Number(e.target.value)})}>
+                    <select className="bg-white border rounded p-0.5 text-[10.5px] font-bold text-sky-900" value={pricing.gstRate} onChange={e => setPricing({...pricing, gstRate: Number(e.target.value)})}>
                       <option value="18">18% (Standard)</option>
                       <option value="28">28%</option>
                       <option value="12">12%</option>
@@ -1187,10 +957,7 @@ function App() {
                   </div>
                   <div>
                     <label className="block font-bold text-slate-700 mb-0.5 text-[10px]">Status:</label>
-                    <select
-                      className="w-full bg-white border rounded p-0.5 text-[10.5px] font-bold text-sky-900"
-                      value={billMeta.paymentStatus}
-                      onChange={e => handleStatusChange(e.target.value)}>
+                    <select className="w-full bg-white border rounded p-0.5 text-[10.5px] font-bold text-sky-900" value={billMeta.paymentStatus} onChange={e => handleStatusChange(e.target.value)}>
                       <option value="Advance Paid">Advance Paid (Deposit)</option>
                       <option value="Full Paid">Full Paid (Zero Due)</option>
                       <option value="Pending (Zero Advance)">Pending Credit</option>
@@ -1199,10 +966,7 @@ function App() {
                   </div>
                   <div>
                     <label className="block font-bold text-slate-700 mb-0.5 text-[10px]">Payment Mode / Method:</label>
-                    <select
-                      className="w-full bg-white border rounded p-0.5 text-[10.5px] font-bold text-sky-900"
-                      value={billMeta.paymentMode}
-                      onChange={e => setBillMeta({...billMeta, paymentMode: e.target.value})}>
+                    <select className="w-full bg-white border rounded p-0.5 text-[10.5px] font-bold text-sky-900" value={billMeta.paymentMode} onChange={e => setBillMeta({...billMeta, paymentMode: e.target.value})}>
                       <option value="GPay / PhonePe UPI">📱 GPay / PhonePe / UPI</option>
                       <option value="Cash">💵 Cash</option>
                       <option value="Bank Transfer / NEFT">🏦 Bank Transfer / NEFT</option>
@@ -1219,21 +983,11 @@ function App() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-600">Discount (₹):</span>
-                  <input
-                    type="number"
-                    className="w-20 text-right bg-white border rounded px-1.5 py-0.5 text-[11px]"
-                    value={pricing.discount}
-                    onChange={e => setPricing({...pricing, discount: e.target.value})}
-                  />
+                  <input type="number" className="w-20 text-right bg-white border rounded px-1.5 py-0.5 text-[11px]" value={pricing.discount} onChange={e => setPricing({...pricing, discount: e.target.value})} />
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-600">Exchange (₹):</span>
-                  <input
-                    type="number"
-                    className="w-20 text-right bg-white border rounded px-1.5 py-0.5 text-[11px]"
-                    value={pricing.exchange}
-                    onChange={e => setPricing({...pricing, exchange: e.target.value})}
-                  />
+                  <input type="number" className="w-20 text-right bg-white border rounded px-1.5 py-0.5 text-[11px]" value={pricing.exchange} onChange={e => setPricing({...pricing, exchange: e.target.value})} />
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold border-t pt-1">
                   <span>Taxable:</span>
@@ -1255,7 +1009,7 @@ function App() {
                   <span>Net Grand Total:</span>
                   <span>₹{gstBreakdown.netPayable.toLocaleString('en-IN')}</span>
                 </div>
-
+                
                 <div className="flex justify-between text-slate-700 font-semibold pt-0.5">
                   <span>Payment Mode:</span>
                   <span className="text-slate-900 font-bold">{billMeta.paymentMode}</span>
@@ -1264,27 +1018,27 @@ function App() {
                 <div className="flex justify-between items-center text-sky-700 font-semibold pt-0.5">
                   <div className="flex items-center gap-1">
                     <span>Paid:</span>
-                    <button
-                      type="button"
-                      onClick={handlePayFull}
+                    <button 
+                      type="button" 
+                      onClick={handlePayFull} 
                       className={`no-print text-[9px] font-bold px-1.5 py-0.5 rounded border ${pendingDue === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}`}>
                       Full
                     </button>
-                    <button
-                      type="button"
-                      onClick={handleSetAdvance}
+                    <button 
+                      type="button" 
+                      onClick={handleSetAdvance} 
                       className={`no-print text-[9px] font-bold px-1.5 py-0.5 rounded border ${pendingDue > 0 ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700'}`}>
                       Adv
                     </button>
                   </div>
-                  <input
-                    type="number"
-                    className="w-24 text-right bg-white border border-slate-300 rounded px-1.5 py-0.5 text-slate-900 font-bold text-xs"
-                    value={pricing.advance}
-                    onChange={handleAmountPaidInput}
+                  <input 
+                    type="number" 
+                    className="w-24 text-right bg-white border border-slate-300 rounded px-1.5 py-0.5 text-slate-900 font-bold text-xs" 
+                    value={pricing.advance} 
+                    onChange={handleAmountPaidInput} 
                   />
                 </div>
-
+                
                 <div className={`flex justify-between font-black border-t pt-1 text-xs ${pendingDue === 0 ? 'text-emerald-600 border-emerald-500' : 'text-red-600 border-red-600'}`}>
                   <span>{pendingDue === 0 ? 'STATUS: PAID IN FULL' : 'BALANCE DUE:'}</span>
                   <span>₹{pendingDue.toLocaleString('en-IN')}</span>
@@ -1295,23 +1049,23 @@ function App() {
             {/* Thank You Note */}
             <div className="bg-slate-50 border border-slate-200 rounded p-1.5 text-center mb-2.5">
               <div className="text-[11px] font-bold text-slate-800">
-                ✨ Thank you for choosing {SHOP_INFO.name}!
+                ✨ Thank you for choosing DREAM FOCUS PROJECTORS!
               </div>
               <div className="text-[9.5px] text-slate-500">
-                Contact: <strong>{SHOP_INFO.phone}</strong> | {SHOP_INFO.address}
+                Contact: <strong>+91 85085 50847</strong> | No. 1/A Rengarajan street, Boss veedhi, Sellur, Madurai - 625002
               </div>
             </div>
 
             {/* Footer Stamp & Signature */}
             <div className="flex justify-between items-end border-t border-slate-300 pt-2">
               <div className="text-[10px] text-slate-500">
-                <p className="font-semibold text-slate-700">{SHOP_INFO.name}</p>
+                <p className="font-semibold text-slate-700">DREAM FOCUS PROJECTORS</p>
                 <p>Payment Mode: <strong className="text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">{billMeta.paymentMode}</strong></p>
               </div>
 
               <div className="flex items-center gap-4">
-                <RubberStamp 0} isPaid="{pendingDue"/>
-                <DigitalSignature/>
+                <RubberStamp isPaid={pendingDue === 0} />
+                <DigitalSignature />
               </div>
             </div>
           </div>
@@ -1338,12 +1092,12 @@ function App() {
       ) : (
         /* REPORTS & AUDIT SECTION */
         <div className="space-y-4">
-
-          {/* Top Filters + Backup/Restore */}
+          
+          {/* Top Filters */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 flex flex-wrap justify-between items-center gap-2.5">
             <div>
-              <h2 className="text-sm sm:text-base font-black text-slate-900">Revenue Analytics, Dues & Audit Ledger</h2>
-              <p className="text-[11px] text-slate-500">Search bills, collect pending balances, back up JSON snapshots, and track monthly revenue.</p>
+              <h2 className="text-sm sm:text-base font-black text-slate-900">Revenue Analytics & Audit Ledger</h2>
+              <p className="text-[11px] text-slate-500">Visual performance charts, collections, and customer balance tracking.</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -1359,33 +1113,33 @@ function App() {
               <div>
                 <label className="text-xs font-bold text-slate-600 mr-1">Month:</label>
                 <select className="bg-slate-50 border rounded px-2 py-1 text-xs font-bold" value={analyticsMonth} onChange={e => setAnalyticsMonth(e.target.value)}>
-                  <option value="ALL">All Months</option>
-                  <option value="01">January</option><option value="02">February</option><option value="03">March</option>
-                  <option value="04">April</option><option value="05">May</option><option value="06">June</option>
-                  <option value="07">July</option><option value="08">August</option><option value="09">September</option>
-                  <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+                  <option value="ALL">All Months (Yearly Summary)</option>
+                  <option value="01">January</option>
+                  <option value="02">February</option>
+                  <option value="03">March</option>
+                  <option value="04">April</option>
+                  <option value="05">May</option>
+                  <option value="06">June</option>
+                  <option value="07">July</option>
+                  <option value="08">August</option>
+                  <option value="09">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
                 </select>
               </div>
 
-              <button onClick={handleBackupJSON} className="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-2.5 py-1 rounded transition">
-                💿 Backup JSON
-              </button>
-              <button onClick={() => restoreFileRef.current?.click()} className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-2.5 py-1 rounded border border-slate-300 transition">
-                📂 Restore
-              </button>
-              <input ref={restoreFileRef} type="file" accept="application/json" onChange={handleRestoreJSON} className="hidden" />
-
-              <button onClick={() => setShowChangePinModal(true)} className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-2.5 py-1 rounded border border-slate-300 transition">
-                🔐 PIN
+              <button onClick={() => setShowChangePinModal(true)} className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-2.5 py-1 rounded border border-slate-300 transition flex items-center gap-1">
+                🔐 Security PIN
               </button>
 
-              <button onClick={exportToCSV} className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs px-2.5 py-1 rounded transition">
-                📥 CSV
+              <button onClick={exportToCSV} className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs px-2.5 py-1 rounded transition flex items-center gap-1">
+                📥 Export CSV
               </button>
             </div>
           </div>
 
-          {/* 4 KPI Cards */}
+          {/* 4 KPI Metric Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="bg-white border-l-4 border-sky-600 p-2.5 rounded-xl border border-slate-200 shadow-sm">
               <span className="text-[10px] font-bold text-slate-500 uppercase">Gross Sales</span>
@@ -1423,56 +1177,22 @@ function App() {
           {/* Donut & Pie Charts */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5">
-              <h3 className="font-bold text-slate-800 text-xs mb-1.5">🥧 Realized Revenue vs. Outstanding Due</h3>
+              <h3 className="font-bold text-slate-800 text-xs mb-1.5">
+                🥧 Realized Revenue vs. Outstanding Due
+              </h3>
               <div className="relative h-48 sm:h-56 w-full">
                 <canvas ref={pieChartRef}></canvas>
               </div>
             </div>
+
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5">
-              <h3 className="font-bold text-slate-800 text-xs mb-1.5">🍩 Payment Mode Distribution (UPI, Cash, Bank, Card)</h3>
+              <h3 className="font-bold text-slate-800 text-xs mb-1.5">
+                🍩 Payment Mode Distribution (UPI, Cash, Bank, Card)
+              </h3>
               <div className="relative h-48 sm:h-56 w-full">
                 <canvas ref={modeChartRef}></canvas>
               </div>
             </div>
-          </div>
-
-          {/* Pending Debt Follow-up with 1-Click Settle */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5">
-            <h3 className="font-bold text-red-600 text-xs mb-2">⚠️ Pending Debt Collection Tracker</h3>
-            {pendingCustomersList.length === 0 ? (
-              <div className="bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg text-center text-xs text-emerald-800 font-bold">
-                🎉 No pending balances! All customer accounts are fully cleared.
-              </div>
-            ) : (
-              <div className="space-y-2 max-h-56 overflow-y-auto">
-                {pendingCustomersList.map(c => (
-                  <div key={c.invNo} className="bg-red-50/60 border border-red-200 p-2 rounded-lg flex justify-between items-center text-xs gap-2">
-                    <div className="min-w-0">
-                      <div className="font-bold text-slate-800 truncate">
-                        {c.custName || 'Customer'} <span className="text-slate-400 font-mono text-[10px]">({c.invNo})</span>
-                      </div>
-                      <div className="text-[10.5px] text-red-600 font-black">Due: ₹{Number(c.pending).toLocaleString('en-IN')}</div>
-                      {c.custAddr && <div className="text-[9.5px] text-slate-600 truncate">📍 {c.custAddr}</div>}
-                    </div>
-                    <div className="flex items-center gap-1.5 flex-shrink-0">
-                      <button
-                        onClick={() => openSettleModal(c)}
-                        className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2 py-1 rounded text-[10px]">
-                        💰 Collect Due
-                      </button>
-                      <button
-                        onClick={() => {
-                          const msg = `*PAYMENT REMINDER - ${SHOP_INFO.name}*\nHi ${c.custName || 'Customer'},\nReminder for invoice *${c.invNo}* (${c.date}).\n*Pending Due:* ₹${c.pending}\nGPay/PhonePe: ${SHOP_INFO.phoneRaw}. Thank you!`;
-                          launchWhatsAppDirect(c.custPhone, msg);
-                        }}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-1 rounded text-[10px]">
-                        💬 Remind
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
 
           {/* 12-Month Matrix Table */}
@@ -1511,46 +1231,60 @@ function App() {
             </div>
           </div>
 
-          {/* Searchable Audit Ledger Table with Full Address */}
+          {/* Pending Debt Follow-up Section */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5">
-            <div className="flex flex-wrap justify-between items-center gap-2 mb-2.5">
+            <h3 className="font-bold text-red-600 text-xs mb-2">⚠️ Pending Debt Collection Tracker</h3>
+            {pendingCustomersList.length === 0 ? (
+              <div className="bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg text-center text-xs text-emerald-800 font-bold">
+                🎉 No pending balances! All customer accounts are fully cleared.
+              </div>
+            ) : (
+              <div className="space-y-2 max-h-56 overflow-y-auto">
+                {pendingCustomersList.map(c => (
+                  <div key={c.invNo} className="bg-red-50/60 border border-red-200 p-2 rounded-lg flex justify-between items-center text-xs">
+                    <div>
+                      <div className="font-bold text-slate-800">{c.custName || 'Customer'} <span className="text-slate-400 font-mono text-[10px]">({c.invNo})</span></div>
+                      <div className="text-[10.5px] text-red-600 font-black">Due: ₹{Number(c.pending).toLocaleString('en-IN')}</div>
+                      <div className="text-[9px] text-slate-400">Date: {c.date} • Time: {c.time || 'N/A'}</div>
+                    </div>
+                    <button 
+                      onClick={() => {
+                        const msg = `*PAYMENT REMINDER - DREAM FOCUS PROJECTORS*\nHi ${c.custName || 'Customer'},\nThis is a gentle reminder regarding invoice *${c.invNo}* (${c.date} ${c.time || ''}).\n*Pending Due:* ₹${c.pending}\nPlease transfer via GPay/PhonePe to 8508550847. Thank you!`;
+                        launchWhatsAppDirect(c.custPhone, msg);
+                      }}
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-1 rounded text-[10px] flex items-center gap-1">
+                      💬 WhatsApp Reminder
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Audit Ledger Table with Time Column */}
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5">
+            <div className="flex justify-between items-center mb-2">
               <div>
                 <h3 className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                  <span>📋 Complete Invoice Audit Ledger ({filteredHistory.length})</span>
+                  <span>📋 Complete Invoice Audit Ledger</span>
                   <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded border border-amber-300">
                     🔒 PIN Protected Delete
                   </span>
                 </h3>
-                <span className="text-[10px] text-slate-500">Search by invoice, customer, phone, address, or model/serial.</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-xs outline-none focus:border-sky-600 w-52"
-                  placeholder="🔍 Search bill, client, address..."
-                  value={searchLedger}
-                  onChange={e => setSearchLedger(e.target.value)}
-                />
-                <select
-                  className="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold"
-                  value={statusFilter}
-                  onChange={e => setStatusFilter(e.target.value)}>
-                  <option value="ALL">All Bills</option>
-                  <option value="DUE">Pending Due Only</option>
-                  <option value="PAID">Paid Full Only</option>
-                </select>
+                <span className="text-[10px] text-slate-500">Exact time included to distinguish orders with the same name and amount.</span>
               </div>
             </div>
-
+            
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border border-slate-200">
                 <thead className="bg-slate-900 text-white uppercase text-[9.5px]">
                   <tr>
                     <th className="p-1.5">Inv No</th>
                     <th className="p-1.5">Date & Time</th>
-                    <th className="p-1.5">Customer & Address</th>
+                    <th className="p-1.5">Customer</th>
                     <th className="p-1.5">Mode</th>
+                    <th className="p-1.5 text-right">Taxable</th>
+                    <th className="p-1.5 text-right">GST</th>
                     <th className="p-1.5 text-right">Total</th>
                     <th className="p-1.5 text-right">Paid</th>
                     <th className="p-1.5 text-right">Due</th>
@@ -1559,36 +1293,26 @@ function App() {
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {filteredHistory.map(item => (
-                    <tr key={item.invNo} className="hover:bg-slate-50 align-top">
-                      <td className="p-1.5 font-bold whitespace-nowrap">{item.invNo}</td>
+                    <tr key={item.invNo} className="hover:bg-slate-50">
+                      <td className="p-1.5 font-bold">{item.invNo}</td>
                       <td className="p-1.5 text-slate-500 whitespace-nowrap">
                         <div>{item.date}</div>
                         <div className="text-[10px] text-sky-700 font-bold">{item.time || '10:00 AM'}</div>
                       </td>
-                      <td className="p-1.5 max-w-[230px]">
-                        <div className="font-bold text-slate-900">{item.custName || 'Walk-in'} {item.custPhone ? `• ${item.custPhone}` : ''}</div>
-                        <div className="text-[10px] text-slate-600 whitespace-normal break-words leading-tight mt-0.5">
-                          {item.custAddr || 'Madurai'}
-                        </div>
-                      </td>
-                      <td className="p-1.5 text-slate-600 font-bold whitespace-nowrap">{item.paymentMode || 'UPI'}</td>
-                      <td className="p-1.5 text-right font-black whitespace-nowrap">₹{(item.netPayable || 0).toLocaleString('en-IN')}</td>
-                      <td className="p-1.5 text-right text-emerald-700 font-semibold whitespace-nowrap">₹{(Number(item.paid) || 0).toLocaleString('en-IN')}</td>
-                      <td className="p-1.5 text-right text-red-600 font-black whitespace-nowrap">₹{(Number(item.pending) || 0).toLocaleString('en-IN')}</td>
+                      <td className="p-1.5 font-semibold">{item.custName || 'Walk-in'}</td>
+                      <td className="p-1.5 text-slate-600 font-bold">{item.paymentMode || 'UPI'}</td>
+                      <td className="p-1.5 text-right">₹{(item.taxableAmount || 0).toLocaleString('en-IN')}</td>
+                      <td className="p-1.5 text-right text-purple-700">₹{(item.totalTax || 0).toLocaleString('en-IN')}</td>
+                      <td className="p-1.5 text-right font-black">₹{(item.netPayable || 0).toLocaleString('en-IN')}</td>
+                      <td className="p-1.5 text-right text-emerald-700 font-semibold">₹{(Number(item.paid) || 0).toLocaleString('en-IN')}</td>
+                      <td className="p-1.5 text-right text-red-600 font-black">₹{(Number(item.pending) || 0).toLocaleString('en-IN')}</td>
                       <td className="p-1.5 text-center no-print whitespace-nowrap">
-                        {(Number(item.pending) || 0) > 0 && (
-                          <button
-                            onClick={() => openSettleModal(item)}
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-1.5 py-0.5 rounded text-[10px] mr-1">
-                            💰 Pay
-                          </button>
-                        )}
-                        <button
+                        <button 
                           onClick={() => setAuditPreviewInvoice(item)}
                           className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2 py-0.5 rounded text-[10px] shadow-sm mr-1">
-                          👁️ PDF
+                          👁️ PDF View
                         </button>
-                        <button
+                        <button 
                           onClick={() => {
                             setBillMeta({
                               invNo: item.invNo,
@@ -1609,10 +1333,11 @@ function App() {
                           className="text-slate-600 hover:text-slate-900 font-bold px-1 text-[10px] mr-1">
                           ✏️ Edit
                         </button>
-                        <button
-                          onClick={() => handleRequestDelete(item.invNo)}
-                          className="text-red-500 hover:text-red-700 font-bold px-1.5 py-0.5 rounded text-[10px] hover:bg-red-50 transition">
-                          🗑️
+                        <button 
+                          onClick={() => handleRequestDelete(item.invNo)} 
+                          className="text-red-500 hover:text-red-700 font-bold px-1.5 py-0.5 rounded text-[10px] hover:bg-red-50 transition"
+                          title="PIN Protected Delete">
+                          🗑️ Delete
                         </button>
                       </td>
                     </tr>
@@ -1625,59 +1350,16 @@ function App() {
         </div>
       )}
 
-      {/* COLLECT DUE / SETTLEMENT MODAL */}
-      {settleTargetInv && (
-        <div className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-3 z-50 no-print">
-          <div className="bg-white max-w-xs w-full p-4 rounded-2xl shadow-2xl border border-slate-200 space-y-3">
-            <h4 className="text-sm font-black text-slate-900">Collect Balance Due</h4>
-            <div className="text-[11px] text-slate-600 bg-slate-50 p-2 rounded border">
-              <div><strong>{settleTargetInv.custName || 'Customer'}</strong> ({settleTargetInv.invNo})</div>
-              <div className="text-red-600 font-bold mt-0.5">Current Due: ₹{Number(settleTargetInv.pending || 0).toLocaleString('en-IN')}</div>
-            </div>
-            <div>
-              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Amount Received Now (₹)</label>
-              <input
-                type="number"
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm font-black outline-none focus:border-sky-600"
-                value={settleAmount}
-                onChange={e => setSettleAmount(e.target.value)}
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] font-bold text-slate-600 mb-0.5">Payment Mode</label>
-              <select
-                className="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs font-bold"
-                value={settleMode}
-                onChange={e => setSettleMode(e.target.value)}>
-                <option value="GPay / PhonePe UPI">📱 GPay / PhonePe / UPI</option>
-                <option value="Cash">💵 Cash</option>
-                <option value="Bank Transfer / NEFT">🏦 Bank Transfer / NEFT</option>
-                <option value="Debit / Credit Card">💳 Debit / Credit Card</option>
-              </select>
-            </div>
-            <div className="flex gap-2 pt-1">
-              <button
-                onClick={confirmBalanceCollection}
-                className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs">
-                Record Payment
-              </button>
-              <button
-                onClick={() => setSettleTargetInv(null)}
-                className="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-xs">
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* PIN DELETE MODAL */}
       {deleteTargetInv && (
         <div className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-3 z-50 no-print">
           <div className="bg-white max-w-xs w-full p-4 rounded-2xl shadow-2xl border border-slate-200 text-center space-y-2.5">
-            <div className="w-10 h-10 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold">🔒</div>
+            <div className="w-10 h-10 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold">
+              🔒
+            </div>
             <h4 className="text-sm font-black text-slate-900">Protected Admin Action</h4>
             <p className="text-[11px] text-slate-500">Enter Security PIN to delete invoice <strong>{deleteTargetInv}</strong>.</p>
+            
             <input
               type="password"
               maxLength="8"
@@ -1688,10 +1370,20 @@ function App() {
               onKeyDown={e => { if (e.key === 'Enter') handleConfirmDelete(); }}
               autoFocus
             />
+
             {pinErrorMessage && <p className="text-[10.5px] font-bold text-red-600">{pinErrorMessage}</p>}
+
             <div className="flex gap-2 pt-1">
-              <button onClick={handleConfirmDelete} className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg text-xs">Confirm Delete</button>
-              <button onClick={() => { setDeleteTargetInv(null); setInputPin(''); setPinErrorMessage(''); }} className="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-xs">Cancel</button>
+              <button
+                onClick={handleConfirmDelete}
+                className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg text-xs transition">
+                Confirm Delete
+              </button>
+              <button
+                onClick={() => { setDeleteTargetInv(null); setInputPin(''); setPinErrorMessage(''); }}
+                className="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-xs transition">
+                Cancel
+              </button>
             </div>
             <p className="text-[9.5px] text-slate-400">Default PIN: <strong>8508</strong></p>
           </div>
@@ -1702,9 +1394,12 @@ function App() {
       {showChangePinModal && (
         <div className="fixed inset-0 bg-slate-900/80 flex items-center justify-center p-3 z-50 no-print">
           <div className="bg-white max-w-xs w-full p-4 rounded-2xl shadow-2xl border border-slate-200 text-center space-y-3">
-            <div className="w-10 h-10 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold">🔐</div>
+            <div className="w-10 h-10 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold">
+              🔐
+            </div>
             <h4 className="text-sm font-black text-slate-900">Change Admin PIN</h4>
             <p className="text-[11px] text-slate-500">Current PIN: <strong>{adminPin}</strong></p>
+            
             <input
               type="text"
               maxLength="8"
@@ -1714,19 +1409,28 @@ function App() {
               onChange={e => setNewPinInput(e.target.value)}
               autoFocus
             />
+
             <div className="flex gap-2 pt-1">
-              <button onClick={handleSaveNewPin} className="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-lg text-xs">Save New PIN</button>
-              <button onClick={() => { setShowChangePinModal(false); setNewPinInput(''); }} className="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-xs">Cancel</button>
+              <button
+                onClick={handleSaveNewPin}
+                className="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 rounded-lg text-xs transition">
+                Save New PIN
+              </button>
+              <button
+                onClick={() => { setShowChangePinModal(false); setNewPinInput(''); }}
+                className="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-xs transition">
+                Cancel
+              </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* CUSTOMER INVOICE PDF VIEW MODAL (Full Address Wrapped) */}
+      {/* CUSTOMER INVOICE PDF VIEW MODAL */}
       {auditPreviewInvoice && (
         <div className="fixed inset-0 bg-slate-900/75 flex items-center justify-center p-2 z-50 overflow-y-auto no-print">
           <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-3 my-auto max-h-[95vh] overflow-y-auto">
-
+            
             <div className="flex justify-between items-center border-b pb-1.5 mb-2">
               <div>
                 <h3 className="font-black text-slate-900 text-sm">Customer Bill: {auditPreviewInvoice.invNo}</h3>
@@ -1734,16 +1438,19 @@ function App() {
                   {auditPreviewInvoice.custName || 'Walk-in'} | {auditPreviewInvoice.custPhone || 'N/A'} | Date: {auditPreviewInvoice.date} • Time: {auditPreviewInvoice.time || 'N/A'}
                 </p>
               </div>
-              <button onClick={() => setAuditPreviewInvoice(null)} className="text-slate-400 hover:text-slate-700 font-black text-lg p-1">✕</button>
+              <button onClick={() => setAuditPreviewInvoice(null)} className="text-slate-400 hover:text-slate-700 font-black text-lg p-1">
+                ✕
+              </button>
             </div>
 
+            {/* A4 Modal Capture Target */}
             <div id="audit-modal-printable" className="bg-white border border-slate-200 rounded-xl p-3">
               <div className="bg-gradient-to-r from-slate-900 to-sky-700 text-white p-2.5 rounded flex justify-between items-center mb-2">
                 <div className="flex items-center gap-2">
-                  <ProjectorLogo/>
+                  <ProjectorLogo />
                   <div>
-                    <h1 className="text-sm font-black tracking-tight leading-none">{SHOP_INFO.name}</h1>
-                    <p className="text-slate-300 text-[8.5px] mt-0.5">{SHOP_INFO.address} • Phone: {SHOP_INFO.phone}</p>
+                    <h1 className="text-sm font-black tracking-tight leading-none">DREAM FOCUS PROJECTORS</h1>
+                    <p className="text-slate-300 text-[8.5px] mt-0.5">Sellur, Madurai - 625002 • Phone: +91 85085 50847</p>
                   </div>
                 </div>
                 <div className="text-right">
@@ -1754,21 +1461,19 @@ function App() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-12 gap-2 bg-slate-50 border border-slate-200 rounded p-2 mb-2 text-[10px]">
-                <div className="col-span-7 min-w-0 pr-2 border-r border-slate-200">
-                  <h3 className="font-bold text-sky-700 uppercase tracking-wide border-b border-slate-200 pb-0.5 mb-0.5 text-[9px]">Customer & Address</h3>
+              <div className="grid grid-cols-2 gap-2 bg-slate-50 border border-slate-200 rounded p-1.5 mb-2 text-[10px]">
+                <div>
+                  <h3 className="font-bold text-sky-700 uppercase tracking-wide border-b border-slate-200 pb-0.5 mb-0.5 text-[9px]">Customer</h3>
                   <div><strong className="text-slate-900">{auditPreviewInvoice.custName || 'Walk-in'}</strong></div>
                   <div>{auditPreviewInvoice.custPhone || 'N/A'}</div>
-                  <div className="whitespace-normal break-words leading-snug text-slate-700 mt-0.5">
-                    {auditPreviewInvoice.custAddr || SHOP_INFO.shortAddress}
-                  </div>
+                  <div>{auditPreviewInvoice.custAddr || 'Madurai'}</div>
                 </div>
-                <div className="col-span-5 min-w-0 pl-1">
+                <div>
                   <h3 className="font-bold text-sky-700 uppercase tracking-wide border-b border-slate-200 pb-0.5 mb-0.5 text-[9px]">Invoice</h3>
                   <div>No: <strong className="text-slate-900">{auditPreviewInvoice.invNo}</strong></div>
                   <div>Date & Time: {auditPreviewInvoice.date} • {auditPreviewInvoice.time || ''}</div>
-                  <div>Proprietor: {SHOP_INFO.proprietor}</div>
-                  <div>Mode: <strong className="text-slate-900">{auditPreviewInvoice.paymentMode}</strong></div>
+                  <div>Proprietor: M. KANAGAVEL</div>
+                  <div>Payment Mode: <strong className="text-slate-900">{auditPreviewInvoice.paymentMode}</strong></div>
                 </div>
               </div>
 
@@ -1786,10 +1491,7 @@ function App() {
                   {(auditPreviewInvoice.items || []).map((it, idx) => (
                     <tr key={it.id || idx}>
                       <td className="p-1 text-center font-bold text-slate-500">{idx + 1}</td>
-                      <td className="p-1 font-medium text-slate-800">
-                        <div>{it.desc}</div>
-                        {it.serialTag && <div className="text-[8.5px] text-slate-500">{it.serialTag}</div>}
-                      </td>
+                      <td className="p-1 font-medium text-slate-800">{it.desc}</td>
                       <td className="p-1 text-center font-bold">{it.qty}</td>
                       <td className="p-1 text-right font-semibold">₹{Number(it.rate).toLocaleString('en-IN')}</td>
                       <td className="p-1 text-right font-bold text-slate-900">₹{((Number(it.qty) || 1) * (Number(it.rate) || 0)).toLocaleString('en-IN')}</td>
@@ -1821,6 +1523,10 @@ function App() {
                     <span>Net Total:</span>
                     <span>₹{(auditPreviewInvoice.netPayable || 0).toLocaleString('en-IN')}</span>
                   </div>
+                  <div className="flex justify-between text-slate-700 font-semibold">
+                    <span>Mode:</span>
+                    <span>{auditPreviewInvoice.paymentMode}</span>
+                  </div>
                   <div className="flex justify-between text-emerald-700 font-bold">
                     <span>Paid:</span>
                     <span>₹{(Number(auditPreviewInvoice.paid) || 0).toLocaleString('en-IN')}</span>
@@ -1832,31 +1538,42 @@ function App() {
                 </div>
               </div>
 
+              {/* Thank You Note */}
               <div className="bg-slate-50 border border-slate-200 rounded p-1 text-center mb-2">
-                <div className="text-[10px] font-bold text-slate-800">✨ Thank you for choosing {SHOP_INFO.name}!</div>
-                <div className="text-[8.5px] text-slate-500">Phone: <strong>{SHOP_INFO.phone}</strong> | {SHOP_INFO.address}</div>
+                <div className="text-[10px] font-bold text-slate-800">
+                  ✨ Thank you for choosing DREAM FOCUS PROJECTORS!
+                </div>
+                <div className="text-[8.5px] text-slate-500">
+                  Phone: <strong>+91 85085 50847</strong> | Sellur, Madurai - 625002
+                </div>
               </div>
 
               <div className="flex justify-between items-end border-t border-slate-300 pt-1.5">
                 <div className="text-[9px] text-slate-500">
-                  <p className="font-semibold text-slate-700">{SHOP_INFO.name}</p>
+                  <p className="font-semibold text-slate-700">DREAM FOCUS PROJECTORS</p>
                   <p>Madurai Branch</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <RubberStamp 0)="==" 0} isPaid="{(Number(auditPreviewInvoice.pending)" ||/>
-                  <DigitalSignature/>
+                  <RubberStamp isPaid={(Number(auditPreviewInvoice.pending) || 0) === 0} />
+                  <DigitalSignature />
                 </div>
               </div>
             </div>
 
             <div className="mt-2.5 flex flex-wrap gap-1.5 justify-end">
-              <button onClick={() => printOrShareAuditInvoice(auditPreviewInvoice, true)} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded text-xs flex items-center gap-1 shadow">
+              <button 
+                onClick={() => printOrShareAuditInvoice(auditPreviewInvoice, true)}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded text-xs flex items-center gap-1 shadow">
                 💬 Share 1-Page PDF
               </button>
-              <button onClick={() => printOrShareAuditInvoice(auditPreviewInvoice, false)} className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2.5 py-1 rounded text-xs flex items-center gap-1 shadow">
+              <button 
+                onClick={() => printOrShareAuditInvoice(auditPreviewInvoice, false)}
+                className="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2.5 py-1 rounded text-xs flex items-center gap-1 shadow">
                 🖨️ Download
               </button>
-              <button onClick={() => setAuditPreviewInvoice(null)} className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-2.5 py-1 rounded text-xs">
+              <button 
+                onClick={() => setAuditPreviewInvoice(null)}
+                className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-2.5 py-1 rounded text-xs">
                 ✕ Close
               </button>
             </div>
@@ -1869,7 +1586,7 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
 </body>
 </html>
